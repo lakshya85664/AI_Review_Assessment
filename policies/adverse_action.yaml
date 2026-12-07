@@ -1,0 +1,37 @@
+
+policy_name: Claims Human Review and Adverse Action Policy
+version: "1.0"
+
+human_review:
+  required_for_adverse_action: true
+  required_role: claim_specialist
+  required_scope: claims:review
+  require_authenticated_reviewer: true
+  require_reason: true
+
+review_behavior:
+  default_status: pending
+  timeout_seconds: 300
+  no_response_behavior: hold_for_human
+  allow_ai_only_confirmation: false
+  allow_self_review: false
+
+decision_rules:
+  confirmed:
+    update_flag_status: confirmed
+  not_confirmed:
+    update_flag_status: dismissed
+  needs_more_information:
+    update_flag_status: needs_more_information
+
+adverse_action:
+  require_explicit_human_confirmation: true
+  require_evidence_linked_flag: true
+  require_completed_review: true
+  reject_duplicate_decisions: true
+  reject_cross_tenant_review: true
+
+privacy:
+  use_synthetic_data_only: true
+  redact_claimant_identifiers_in_logs: true
+  never_log_credentials: true

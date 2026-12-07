@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-07T05:36:57.698177+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "screening_completed", "details": {"flag_count": 3, "workflow_status": "awaiting_human_review"}}
+{"timestamp": "2026-12-07T05:36:57.716513+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "human_review_completed", "details": {"decision": "confirmed", "remaining_flags": 2, "disposition": "hold_for_human"}}
+{"timestamp": "2026-12-07T05:36:57.735902+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "human_review_completed", "details": {"decision": "confirmed", "remaining_flags": 1, "disposition": "hold_for_human"}}
+{"timestamp": "2026-12-07T05:36:57.750341+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "human_review_completed", "details": {"decision": "confirmed", "remaining_flags": 0, "disposition": "adverse_action_confirmed"}}
+{"timestamp": "2026-12-07T05:40:42.629533+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "workflow_recovered", "details": {"restored_flag_count": 3, "completed_review_count": 3}}
+{"timestamp": "2026-12-07T05:40:48.435138+00:00", "claim_id": "CLM-DEMO-1001", "event_type": "workflow_recovered", "details": {"restored_flag_count": 3, "completed_review_count": 3}}

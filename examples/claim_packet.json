@@ -1,0 +1,38 @@
+
+{
+  "claim_id": "CLM-DEMO-1001",
+  "tenant_id": "TENANT-DEMO-01",
+  "claimant_ref": "SYNTHETIC-CLAIMANT-001",
+  "claim_type": "health_insurance",
+  "incident_date": "2026-11-18T10:00:00Z",
+  "submitted_at": "2026-11-15T12:00:00Z",
+  "summary": "Synthetic health insurance claim for a hospital visit. Supporting documents are partially available.",
+  "documents": [
+    {
+      "document_id": "DOC-001",
+      "document_type": "claim_form",
+      "received": true,
+      "document_date": "2026-11-15T09:00:00Z"
+    },
+    {
+      "document_id": "DOC-002",
+      "document_type": "hospital_bill",
+      "received": true,
+      "document_date": "2026-11-18T15:00:00Z"
+    },
+    {
+      "document_id": "DOC-003",
+      "document_type": "medical_report",
+      "received": false,
+      "document_date": null
+    }
+  ],
+  "metadata": {
+    "required_documents": [
+      "claim_form",
+      "hospital_bill",
+      "medical_report"
+    ],
+    "synthetic": true
+  }
+}

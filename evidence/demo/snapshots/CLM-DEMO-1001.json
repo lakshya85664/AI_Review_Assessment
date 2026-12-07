@@ -1,0 +1,147 @@
+{
+  "claim_id": "CLM-DEMO-1001",
+  "saved_at": "2026-12-07T05:36:57.748495+00:00",
+  "state": {
+    "claim_id": "CLM-DEMO-1001",
+    "tenant_id": "TENANT-DEMO-01",
+    "idempotency_key": "demo-claim-request-001",
+    "workflow_status": "review_completed",
+    "packet": {
+      "claim_id": "CLM-DEMO-1001",
+      "tenant_id": "TENANT-DEMO-01",
+      "claimant_ref": "SYNTHETIC-CLAIMANT-001",
+      "claim_type": "health_insurance",
+      "incident_date": "2026-11-18T10:00:00Z",
+      "submitted_at": "2026-11-15T12:00:00Z",
+      "summary": "Synthetic health insurance claim for a hospital visit. Supporting documents are partially available.",
+      "documents": [
+        {
+          "document_id": "DOC-001",
+          "document_type": "claim_form",
+          "received": true,
+          "document_date": "2026-11-15T09:00:00Z"
+        },
+        {
+          "document_id": "DOC-002",
+          "document_type": "hospital_bill",
+          "received": true,
+          "document_date": "2026-11-18T15:00:00Z"
+        },
+        {
+          "document_id": "DOC-003",
+          "document_type": "medical_report",
+          "received": false,
+          "document_date": null
+        }
+      ],
+      "metadata": {
+        "required_documents": [
+          "claim_form",
+          "hospital_bill",
+          "medical_report"
+        ],
+        "synthetic": true
+      }
+    },
+    "flags": [
+      {
+        "flag_id": "CLM-DEMO-1001-DATE-INCIDENT",
+        "claim_id": "CLM-DEMO-1001",
+        "category": "date_inconsistency",
+        "severity": "high",
+        "description": "The incident date is later than the claim submission date.",
+        "evidence": [
+          {
+            "source_field": "incident_date",
+            "observed_value": "2026-11-18T10:00:00+00:00",
+            "explanation": "The incident date occurs after the recorded claim submission date."
+          },
+          {
+            "source_field": "submitted_at",
+            "observed_value": "2026-11-15T12:00:00+00:00",
+            "explanation": "The claim submission date is earlier than the recorded incident date."
+          }
+        ],
+        "status": "confirmed",
+        "created_at": "2026-12-07T05:36:57.694510Z"
+      },
+      {
+        "flag_id": "CLM-DEMO-1001-MISSING-medical_report",
+        "claim_id": "CLM-DEMO-1001",
+        "category": "missing_document",
+        "severity": "high",
+        "description": "Required document 'medical_report' has not been received.",
+        "evidence": [
+          {
+            "source_field": "documents.medical_report.received",
+            "observed_value": "false",
+            "explanation": "The claim policy lists 'medical_report' as required, but no received document of this type was found."
+          }
+        ],
+        "status": "confirmed",
+        "created_at": "2026-12-07T05:36:57.694473Z"
+      },
+      {
+        "flag_id": "CLM-DEMO-1001-DATE-DOC-002",
+        "claim_id": "CLM-DEMO-1001",
+        "category": "date_inconsistency",
+        "severity": "medium",
+        "description": "Document 'DOC-002' has a date later than the claim submission date.",
+        "evidence": [
+          {
+            "source_field": "documents.DOC-002.document_date",
+            "observed_value": "2026-11-18T15:00:00+00:00",
+            "explanation": "The document date is later than the recorded claim submission date."
+          },
+          {
+            "source_field": "submitted_at",
+            "observed_value": "2026-11-15T12:00:00+00:00",
+            "explanation": "The recorded claim submission date is earlier than the document date."
+          }
+        ],
+        "status": "confirmed",
+        "created_at": "2026-12-07T05:36:57.694527Z"
+      }
+    ],
+    "reviews": [
+      {
+        "review_id": "e45f4788-af10-45c8-af0c-938b0a596d78",
+        "flag_id": "CLM-DEMO-1001-DATE-INCIDENT",
+        "claim_id": "CLM-DEMO-1001",
+        "reviewer_id": "demo-reviewer-001",
+        "decision": "confirmed",
+        "reason": "Synthetic demonstration review completed.",
+        "reviewed_at": "2026-12-07T05:36:57.713147Z",
+        "status": "completed"
+      },
+      {
+        "review_id": "a6fca83c-819d-48d8-99c6-abb218cf50f4",
+        "flag_id": "CLM-DEMO-1001-MISSING-medical_report",
+        "claim_id": "CLM-DEMO-1001",
+        "reviewer_id": "demo-reviewer-001",
+        "decision": "confirmed",
+        "reason": "Synthetic demonstration review completed.",
+        "reviewed_at": "2026-12-07T05:36:57.733429Z",
+        "status": "completed"
+      },
+      {
+        "review_id": "90e780c0-1441-4fec-8601-f93ac7ba32c0",
+        "flag_id": "CLM-DEMO-1001-DATE-DOC-002",
+        "claim_id": "CLM-DEMO-1001",
+        "reviewer_id": "demo-reviewer-001",
+        "decision": "confirmed",
+        "reason": "Synthetic demonstration review completed.",
+        "reviewed_at": "2026-12-07T05:36:57.748345Z",
+        "status": "completed"
+      }
+    ],
+    "disposition": "adverse_action_confirmed",
+    "review_deadlines": {
+      "CLM-DEMO-1001-DATE-INCIDENT": "2026-12-07T05:41:57.696227+00:00",
+      "CLM-DEMO-1001-MISSING-medical_report": "2026-12-07T05:41:57.696244+00:00",
+      "CLM-DEMO-1001-DATE-DOC-002": "2026-12-07T05:41:57.696251+00:00"
+    },
+    "explanation": "All screening flags were explicitly confirmed by human reviewers.",
+    "adverse_action_executed": false
+  }
+}

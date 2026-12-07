@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: claims-ai-review
+Version: 1.0.0
+Summary: Human-supervised AI insurance claim review assessment
+Requires-Python: >=3.11
+Requires-Dist: pydantic==2.14.4
+Requires-Dist: PyYAML==6.0.4
+Requires-Dist: jsonschema==4.26.0
+Provides-Extra: dev
+Requires-Dist: pytest==9.2.0; extra == "dev"
+Provides-Extra: dashboard
+Requires-Dist: streamlit==1.68.0; extra == "dashboard"
+Requires-Dist: pandas==3.1.2; extra == "dashboard"
+Provides-Extra: report
+Requires-Dist: reportlab; extra == "report"
